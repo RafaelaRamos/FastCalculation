@@ -1,5 +1,6 @@
 package br.edu.scl.sdm.fastcalculation
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -93,14 +94,14 @@ class GameFragment : Fragment() {
             roundDeadlineHandle.sendEmptyMessageDelayed(MSG_ROUND_DEADLINE, settings.roundInterval)
         } else {
             with(fragmentGameBinding) {
-                roundTV.text = getString(R.string.points)
                 var points = hits * 10f / (totalGameTime / 1000L)
-                "%.1f".format(points).also {
-                    questionTV.text = it
-                }
-                alternativeOneBt.visibility = View.GONE
-                alternativeTwoBt.visibility = View.GONE
-                alternativeThreeBt.visibility = View.GONE
+                val resultPoints = "%.1f".format(points)
+
+                val resultActivityIntent = Intent(requireContext(), ResultActivity::class.java)
+                resultActivityIntent.putExtra(Extras.EXTRA_SETTINGS, settings)
+                resultActivityIntent.putExtra(Extras.EXTRA_RESULT, resultPoints)
+                startActivity(resultActivityIntent)
+                requireActivity().finish()
             }
         }
     }
