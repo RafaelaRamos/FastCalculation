@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SettingsActivity">
+
+  <include
+      android:id="@+id/gameTbIn"
+      layout="@layout/toolbar_game"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"/>
+
+  <EditText
+      android:id="@+id/playerNameEt"
+      style="@style/SettingsView"
+      android:autofillHints="name"
+      android:hint="@string/player_name"
+      android:inputType="textPersonName"
+      app:layout_constraintTop_toBottomOf="@id/gameTbIn"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      android:layout_marginTop="16dp" />
+
+  <TextView
+      android:id="@+id/roundsTV"
+      style="@style/SettingsView"
+      android:labelFor="@id/roundsSp"
+      android:text="@string/rounds"
+      app:layout_constraintTop_toBottomOf="@id/playerNameEt"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      android:layout_marginTop="16dp" />
+
+  <Spinner
+      android:id="@+id/roundsSp"
+      style="@style/SettingsView"
+      android:entries="@array/rounds"
+      app:layout_constraintTop_toBottomOf="@id/roundsTV"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      android:layout_marginTop="16dp"
+
+      />
+
+  <TextView
+      android:id="@+id/roundsIntervalTV"
+      style="@style/SettingsView"
+      android:labelFor="@id/roundIntervalRg"
+      android:text="@string/round_interval"
+      app:layout_constraintTop_toBottomOf="@id/roundsSp"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      android:layout_marginTop="16dp" />
+  <RadioGroup
+      android:id="@+id/roundIntervalRg"
+      style="@style/SettingsView"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/roundsIntervalTV"
+      android:orientation="horizontal"
+      >
+    <RadioButton
+        android:id="@+id/intervalOneRb"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/one"
+        android:layout_weight="1"
+        android:checked="true"
+        />
+    <RadioButton
+        android:id="@+id/intervalThreeRb"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/three"
+        android:layout_weight="1"
+        />
+    <RadioButton
+        android:id="@+id/intervalFiveRb"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/five"
+        android:layout_weight="1"
+        />
+    
+  </RadioGroup>
+
+  <Button
+      android:id="@+id/letsGoBt"
+      style="@style/SettingsView"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      android:text="@string/lets_go"
+      app:layout_constraintTop_toBottomOf="@id/roundIntervalRg"/>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
